@@ -1,3 +1,34 @@
-Welcome to the md_analysis wiki!
+Welcome to the md_analysis wiki!  
 (Japanese only)
+# Common
+ZIP ファイルを解凍すると `md_analysis-master` というディレクトリが作成されます。この中には以下のファイルとディレクトリが含まれます：
+```
+LICENSE		README.md	include		src
+```
+ソースコードの本体は `src` ディレクトリに含まれています。 `include` ディレクトリには補助的なファイルを設置します（下記）。
 
+このプログラムは C++ 線形代数ライブラリ [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) を使用します。  
+Eigen のダウンロードファイルは `eigen-eigen-5a0156e40feb.tar.gz` のようなファイルです。これを解凍すると `eigen-eigen-5a0156e40feb` のようなディレクトリが作成されます。この中の `Eigen` というディレクトリへのリンクを上記の `include` ディレクトリの中に作成してください（インクルードパスが通っている場所ならどこでも可）。
+
+また、 [VMD](https://www.ks.uiuc.edu/Research/vmd/) のソースコードに付属している以下のファイルが必要です：  
+
+```
+dcdplugin.c
+dcdplugin.h   fastio.h      molfile_plugin.h
+endianswap.h  largefiles.h  vmdplugin.h
+```
+これらのうち、 `dcdplugin.c` を `dcdplugin.cpp` に名前変更して、 `src` ディレクトリに置いてください。  
+残りのヘッダファイルはお好きなインクルードディレクトリに入れてください。よくわからなければ以下のようにしてください。  
+`include` ディレクトリの中に `uiuc` ディレクトリを作り、その中に上記の .h ファイルを置く。
+
+## n_trj_smvcv_mpi.x
+平滑化分散共分散行列を計算します。  
+このプログラムは [Boost](https://www.boost.org/) の MPI ライブラリを使用します。  
+12000 構造（12 ns, 1 ps/ frame）のトラジェクトリで、 100 ps のウィンドウを使う場合、
+
+```
+$ mpiexec -n N  ~/develop/md_analysis/src/n_trj_smvcv_mpi.x natom input.dcd 100 100 951 1050
+```
+
+と指定します（`N` は任意の CPU コア数、`natom` は原子数）。インプットの dcd はアラインメント済みであることが前提です。  
+`N=30, natom=289` の場合、 3 分ほどで計算は終了します。
