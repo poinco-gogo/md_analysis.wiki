@@ -36,8 +36,15 @@ make -f makefile_d_xxx
 12000 構造（12 ns, 1 ps/ frame）のトラジェクトリで、 100 ps のウィンドウを使う場合、
 
 ```
-$ mpiexec -n N  d_trj_smvcv_mpi.x natom input.dcd 100 100 951 1050
+$ mpiexec -n N d_trj_smvcv_mpi.x natom input.dcd 100 100 951 1050
 ```
 
 と指定します（`N` は任意の CPU コア数、`natom` は原子数）。インプットの dcd はアラインメント済みであることが前提です。  
 `N=30, natom=289` の場合、 3 分ほどで計算は終了します。
+
+このプログラムは途中の計算結果を `tmp???.vcv` というファイルに書き出します。上の例で言えば、 `tmp951.vcv` から `tmp1050.vcv` までの 100 個の中間ファイルが生成されます。求めたい平滑化分散共分散行列は別の解析プログラム `d_sum_matrix.x` を用いて
+
+```
+$ d_sum_matrix.x tmp???.vcv tmp????.vcv 100 output.vcv.up
+```
+とすることで計算できます。上のコマンドで `???` はワイルドカードです。結果は output.vcv.up に出力されます。
