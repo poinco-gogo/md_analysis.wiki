@@ -21,6 +21,14 @@ endianswap.h  largefiles.h  vmdplugin.h
 残りのヘッダファイルはお好きなインクルードディレクトリに入れてください。よくわからなければ以下のようにしてください。  
 `include` ディレクトリの中に `uiuc` ディレクトリを作り、その中に上記の .h ファイルを置く。
 
+解析プログラムは `d_delta.cpp` のように `d_xxx.cpp` のようなファイル名になっています。対応する make ファイルは `makefile_d_xxx` となっています。コンパイルするには
+
+```
+make -f makefile_d_xxx
+```
+としてください。
+
+
 ## d_trj_smvcv_mpi.x
 平滑化分散共分散行列を計算します。  
 このプログラムは [Boost](https://www.boost.org/) の MPI ライブラリを使用します。  
