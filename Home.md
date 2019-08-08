@@ -21,13 +21,13 @@ endianswap.h  largefiles.h  vmdplugin.h
 残りのヘッダファイルはお好きなインクルードディレクトリに入れてください。よくわからなければ以下のようにしてください。  
 `include` ディレクトリの中に `uiuc` ディレクトリを作り、その中に上記の .h ファイルを置く。
 
-## n_trj_smvcv_mpi.x
+## d_trj_smvcv_mpi.x
 平滑化分散共分散行列を計算します。  
 このプログラムは [Boost](https://www.boost.org/) の MPI ライブラリを使用します。  
 12000 構造（12 ns, 1 ps/ frame）のトラジェクトリで、 100 ps のウィンドウを使う場合、
 
 ```
-$ mpiexec -n N  ~/develop/md_analysis/src/n_trj_smvcv_mpi.x natom input.dcd 100 100 951 1050
+$ mpiexec -n N  d_trj_smvcv_mpi.x natom input.dcd 100 100 951 1050
 ```
 
 と指定します（`N` は任意の CPU コア数、`natom` は原子数）。インプットの dcd はアラインメント済みであることが前提です。  
