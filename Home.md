@@ -24,11 +24,18 @@ endianswap.h  largefiles.h  vmdplugin.h
 解析プログラムは `d_delta.cpp` のように `d_xxx.cpp` のようなファイル名になっています。対応する make ファイルは `makefile_d_xxx` となっています。コンパイルするには
 
 ```
-make -f makefile_d_xxx
+$ make -f makefile_d_xxx
 ```
 としてください。
 
 すべてのソースコードは `C++11` で記述されています。古いコンパイラでは対応していないことがあります（例： `g++ 4.4.7`）。
+
+## d_trj_wrap.x
+```
+$ d_trj_wrap.x psf dcd stride origin
+```
+とした場合、原点を中心に原子を巻き戻します。`origin` の代わりに `pcom` と指定すると、タンパク質（現状、psf ファイルの segment id が PRA, PRB, PRC, PRD, PRI, PRJ, PRK, PRL, PRT である原子）の周りに巻き戻すことができます。  
+巻き戻されたトラジェクトリは `outdcd` に出力されます。
 
 ## d_trj_smvcv_mpi.x
 平滑化分散共分散行列を計算します。  
