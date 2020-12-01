@@ -78,6 +78,14 @@ $ d_sum_matrix.x tmp???.vcv tmp????.vcv 100 output.vcv.up
 ```
 とすることで計算できます。上のコマンドで `???` はワイルドカードです。結果は output.vcv.up に出力されます。
 
+## d_histogram.x
+データからヒストグラムを生成します。
+```
+$ d_histogram.x file min max nbin col normalize?
+```
+とした場合、 `file` の `col` 番目の列のデータについてのヒストグラムを生成します。ヒストグラムは、 `min` から `max` の範囲を `nbin` 個の区間に分割することで計算します。
+`normalize?` の引数に `yes` と指定すると、規格化された密度関数をヒストグラムの代わりに出力します（`yes` 以外の文字列を指定した場合はヒストグラムを出力）。
+
 ## d_wham.x
 アンブレラ・サンプリングのデータから WHAM 解析により PMF を計算します。インプットの仕様は Alan Grossfield （Rochester 大）の WHAM プログラム（[こちら](http://membrane.urmc.rochester.edu/?page_id=126)）に合わせています。
 ```
