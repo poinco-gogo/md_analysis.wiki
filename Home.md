@@ -35,7 +35,7 @@ $ make -f makefile_d_xxx
 ```
 $ d_trj_ave.x psf[natom] dcd ofilename
 ```
-とした場合、 `psf` は PSF ファイルを指定します（PSF ファイルの代わりに原子数 `natom` を指定することもできます）。計算結果は PDB 形式で `ofilename` に出力されます。
+`psf` は PSF ファイルを指定します（PSF ファイルの代わりに原子数 `natom` を指定することもできます）。計算結果は PDB 形式で `ofilename` に出力されます。
 
 ## d_trj_fitting.x
 トラジェクトリを参照構造にフィッティングし、RMSD を計算します。
