@@ -1,5 +1,5 @@
 Welcome to the md_analysis wiki!  
-(Japanese only)
+(Japanese language only)
 # Common
 ZIP ファイルを解凍すると `md_analysis-master` というディレクトリが作成されます。この中には以下のファイルとディレクトリが含まれます：
 ```
@@ -77,3 +77,10 @@ $ mpiexec -n N d_trj_smvcv_mpi.x natom input.dcd 100 100 951 1050
 $ d_sum_matrix.x tmp???.vcv tmp????.vcv 100 output.vcv.up
 ```
 とすることで計算できます。上のコマンドで `???` はワイルドカードです。結果は output.vcv.up に出力されます。
+
+## d_wham.x
+アンブレラ・サンプリングのデータから WHAM 解析により PMF を計算します。
+```
+$ d_wham.x metadatafile min max nbin tol temperature
+```
+とした場合、 `min` から `max` の間の反応座標（集団座標）を `nbin` 分割し、 bias を付加したことによる自由エネルギーが `tol` より小さくなった時に iteration を終了します。`temperature` はアンブレラ・サンプリング時の系の温度を指定します。
