@@ -86,6 +86,14 @@ $ d_histogram.x file min max nbin col normalize?
 とした場合、 `file` の `col` 番目の列のデータについてのヒストグラムを生成します。ヒストグラムは、 `min` から `max` の範囲を `nbin` 個の区間に分割することで計算します。
 `normalize?` の引数に `yes` と指定すると、規格化された密度関数をヒストグラムの代わりに出力します（`yes` 以外の文字列を指定した場合はヒストグラムを出力）。
 
+## d_kde_1d_gauss.x
+ガウス関数を使用したカーネル密度推定により、密度関数を計算します。
+```
+$ d_kde_1d_gauss.x file min max nbin col band_width
+```
+とした場合、 `file` の `col` 番目の列のデータについての密度関数を生成します。密度関数は、 `min` から `max` の範囲を均等に `nbin` 分割する点に対して計算します。
+`band_width` はバンド幅を指定します。
+
 ## d_wham.x
 アンブレラ・サンプリングのデータから WHAM 解析により PMF を計算します。インプットの仕様は Alan Grossfield （Rochester 大）の WHAM プログラム（[こちら](http://membrane.urmc.rochester.edu/?page_id=126)）に合わせています。
 ```
