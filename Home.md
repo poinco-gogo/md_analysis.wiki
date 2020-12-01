@@ -81,7 +81,7 @@ $ d_sum_matrix.x tmp???.vcv tmp????.vcv 100 output.vcv.up
 ## d_wham.x
 アンブレラ・サンプリングのデータから WHAM 解析により PMF を計算します。インプットの仕様は Alan Grossfield （Rochester 大）の WHAM プログラム（[こちら](http://membrane.urmc.rochester.edu/?page_id=126)）に合わせています。
 ```
-$ d_wham.x metadatafile min max nbin tol temperature
+$ d_wham.x metadatafile min max nbin tol temperature [P/Ppi]
 ```
 とした場合、 `min` から `max` の間の反応座標（集団座標）を `nbin` 分割し、 bias を付加したことによる自由エネルギーが `tol` より小さくなった時に iteration を終了します。`temperature` はアンブレラ・サンプリング時の系の温度を指定します。
 `metadatafile` にはアンレラ・サンプリングのデータを以下のように指定します：
@@ -110,4 +110,8 @@ trajN centerN conskN
 
 （注2） PMF は標準出力に出力されます。単位は kcal/mol となっています。
 
-（注3） 本プログラムは周期性のあるデータには対応しておりません。
+最後の `[P/Pi]` は、反応座標が周期性を持つ場合に指定します（何も指定しないか、P/Pi 以外の文字列を指定した場合は、周期性を持たないものと判断されます）。
+
+`P` は、 360° の周期性を持つ反応座標に対して使用します。単位が degree であることに注意してください。
+
+`Ppi` は、 2*pi の周期性を持つ反応座標に対して使用します。単位が radian であることに注意してください。
