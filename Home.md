@@ -44,6 +44,8 @@ $ d_sasa.x psf pdb npoints resid mode
 * `resid`: 計算対象の残基番号を指定します。
 * `mode`: 点の配置方法を指定します。 mode=1 の場合、[ガウス分布からサンプリングした乱数を使用する方法](https://stats.stackexchange.com/questions/7977/how-to-generate-uniformly-distributed-points-on-the-surface-of-the-3-d-unit-sphe)を採用します。乱数のシードは現在時刻から決定します。 mode=2 の場合、[黄金比を利用する方法（Fibonacci sphere algorithm）](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere)を採用します。
 
+（注1） van der Waals 半径は Bondi の値（J. Phys. Chem. 1964, 68(3), 441-451.）を採用しています。
+
 ## d_trj_delta.x
 DCD 形式で保存されたトラジェクトリデータから原子間距離を計算します。
 ```
