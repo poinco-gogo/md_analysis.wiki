@@ -30,6 +30,20 @@ $ make -f makefile_d_xxx
 
 すべてのソースコードは `C++11` で記述されています。古いコンパイラでは対応していないことがあります（例： `g++ 4.4.7`）。
 
+## d_sasa.x
+PDB 形式のファイルから特定の残基の溶媒露出表面積（solvent accessible surface area, SASA）を計算します。
+
+計算アルゴリズムは Shrake & Rupley (J. Mol. Biol. 1973, 79, 351-371.)に従っています（原子の周りに複数の点を配置し、溶媒に露出した点の数に基づいて SASA を計算）。水素原子も（系に存在すれば）計算に含みます。
+```
+$ d_sasa.x psf pdb npoints resid mode
+```
+と指定します。
+* `psf`: PSF ファイルを指定します。
+* `pdb`: PDB ファイルを指定します。
+* `npoints`: 配置する点の数を指定します。
+* `resid`: 計算対象の残基番号を指定します。
+* `mode`: 点の配置方法を指定します。 mode=1 の場合、[ガウス分布からサンプリングした乱数を使用する方法](https://stats.stackexchange.com/questions/7977/how-to-generate-uniformly-distributed-points-on-the-surface-of-the-3-d-unit-sphe)を採用します。乱数のシードは現在時刻から決定します。 mode=2 の場合、[黄金比を利用する方法（Fibonacci sphere algorithm）](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere)を採用します。
+
 ## d_trj_delta.x
 DCD 形式で保存されたトラジェクトリデータから原子間距離を計算します。
 ```
