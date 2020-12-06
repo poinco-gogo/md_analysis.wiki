@@ -185,12 +185,12 @@ $ d_wham.x metadatafile min max nbin tol temperature [P/Ppi]
 とした場合、 `min` から `max` の間の反応座標（集団座標）を `nbin` 分割し、 bias を付加したことによる自由エネルギーが `tol` より小さくなった時に iteration を終了します。`temperature` はアンブレラ・サンプリング時の系の温度を指定します。
 `metadatafile` にはアンレラ・サンプリングのデータを以下のように指定します：
 ```
-traj1 center1 consk1
-traj2 center2 consk2
+trajfile1 center1 consk1
+trajfile2 center2 consk2
 ...
-trajN centerN conskN
+trajfileN centerN conskN
 ```
-ここで `traj1` はアンブレラ・サンプリング時のトラジェクトリデータから計算した反応座標が
+ここで `trajfile1` はアンブレラ・サンプリング時のトラジェクトリデータから計算した反応座標が
 ```
            0    1.79979640484675e+02
          100   -1.60743293281862e+02
