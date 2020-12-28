@@ -220,7 +220,7 @@ trajfileN centerN conskN
 ## d_mbar.x
 アンブレラ・サンプリングのデータから MBAR 解析を行い、その結果を利用して PMF を計算します。
 ```
-$ d_mbar.x metadatafile ndim min max nbin tol temperature ofilename [P/Ppi]
+$ d_mbar.x metadatafile ndim min max nbin tol temperature ofilename nself [P/Ppi]
 ```
 とした場合、 `min` から `max` の間の反応座標（集団座標）を `nbin` 分割し、 bias を含む系の自由エネルギーが `tol` より小さくなった時に iteration を終了します。
 * `ndim` は反応座標の次元です。現在の実装では 2 次元以上の解析は行えません。
@@ -230,5 +230,6 @@ $ d_mbar.x metadatafile ndim min max nbin tol temperature ofilename [P/Ppi]
 * `ofilename.fene` には、bias を含む系の自由エネルギーが保存されています。
 * `ofilename{}.weight` には、アンブレラ・サンプリングのデータを reweight するための因子が保存されています。
 * `ofilename.pmf` には、反応座標に沿った自由エネルギープロファイルが保存されています。
+* `nself` は自然数を指定します。この数値で指定された回数だけ self-consistent iteration での収束を試みます。自由エネルギーが収束しなかった場合、 Newton-Raphson 法による収束を試みます。
 
-（注）　現在の実装では、非線形方程式を単純なイテレーションで計算しています。そのため、収束に時間がかかります。
+（注）　単純なイテレーション（self-consistent iteration）による収束は Newton-Raphson (NR)に比べて非常に遅いです。 `nself = 10` 程度にして、残りを NR で計算することをお勧めします。
