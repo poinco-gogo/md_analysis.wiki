@@ -10,7 +10,7 @@ LICENSE		README.md	include		src
 このプログラムは C++ 線形代数ライブラリ [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) を使用します。  
 Eigen のダウンロードファイルは `eigen-eigen-5a0156e40feb.tar.gz` のようなファイルです。これを解凍すると `eigen-eigen-5a0156e40feb` のようなディレクトリが作成されます。この中の `Eigen` というディレクトリへのリンクを上記の `include` ディレクトリの中に作成してください（インクルードパスが通っている場所ならどこでも可）。
 
-また、 [VMD](https://www.ks.uiuc.edu/Research/vmd/) のソースコードに付属している以下のファイルが必要です：  
+また、 [MDTraj](https://github.com/mdtraj/mdtraj) のソースコードに付属している以下のファイルが必要です：  
 
 ```
 dcdplugin.c
