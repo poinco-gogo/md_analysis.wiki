@@ -229,7 +229,7 @@ $ d_mbar.x metadatafile ndim min max nbin tol temperature ofilename nself [P/Ppi
 * `ofilename` は、アウトプットファイルの名前（拡張子を除いた部分）を指定します。 `d_mbar.x` は 3 つのアウトプットファイル、 `ofilename.fene`/`ofilename{}.weight`/`ofilename.pmf` を生成します。
 * `ofilename.fene` には、bias を含む系の自由エネルギーが保存されています。
 * `ofilename{}.weight` には、アンブレラ・サンプリングのデータを reweight するための因子が保存されています。
-* `ofilename.pmf` には、反応座標に沿った自由エネルギープロファイルが保存されています。
+* `ofilename.pmf` には、反応座標に沿った自由エネルギープロファイルが保存されています（`ndim = 1` のときのみ出力）。
 * `nself` は自然数を指定します。この数値で指定された回数だけ self-consistent iteration での収束を試みます。自由エネルギーが収束しなかった場合、 Newton-Raphson 法による収束を試みます。
 
 （注）　単純なイテレーション（self-consistent iteration）による収束は Newton-Raphson (NR)に比べて非常に遅いです。 `nself = 10` 程度にして、残りを NR で計算することをお勧めします。
